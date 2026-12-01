@@ -6,7 +6,7 @@ export const NOTES_ROUTES: Routes = [
     loadComponent: () => import('./pages/notes-list/notes-list').then((m) => m.NotesList),
   },
   {
-    path: 'notes/new',
+    path: 'notes',
     loadComponent: () => import('./pages/note-form/note-form').then((m) => m.NoteForm),
   },
   {
