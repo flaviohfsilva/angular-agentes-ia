@@ -1,0 +1,19 @@
+<dialog class="modal" [class.modal-open]="note() !== null" [attr.aria-hidden]="note() === null">
+  @if (note(); as selectedNote) {
+    <div class="modal-box">
+      <h3 class="text-lg font-bold">Confirmar remoção</h3>
+      <p class="py-4 text-sm text-base-content/80">
+        Tem certeza que deseja remover a anotação
+        <span class="font-semibold text-base-content">"{{ selectedNote.title }}"</span>? Essa
+        ação não pode ser desfeita.
+      </p>
+
+      <div class="modal-action">
+        <button type="button" class="btn btn-ghost" (click)="onCancel()">Cancelar</button>
+        <button type="button" class="btn btn-error" (click)="onConfirm()">Confirmar remoção</button>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" (click)="onCancel()"></div>
+  }
+</dialog>
