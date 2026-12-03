@@ -36,5 +36,5 @@ jobs:
               --base feature \
               --head "$BRANCH" \
               --title "Merge $BRANCH para Feature" \
-              --template .github/pull_request_template.md
+              --body-file .github/pull_request_template.md
           fi
