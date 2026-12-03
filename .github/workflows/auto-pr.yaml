@@ -1,9 +1,9 @@
-name: Auto PR develop -> master
+name: Auto PR Feature
 
 on:
   push:
     branches:
-      - develop
+      - 'feature-**'
 
 permissions:
   contents: read
@@ -12,16 +12,29 @@ permissions:
 jobs:
   create-pr:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout do código
         uses: actions/checkout@v4
 
-      - name: Criar Pull Request para master
+      - name: Criar Pull Request para Feature
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: ${{ github.ref_name }}
         run: |
-          gh pr create \
-            --base master \
-            --head develop \
-            --title "Merge develop para master" \
-            --body "Pull Request gerado automaticamente após push na branch develop." || true
+          EXISTING_PR=$(gh pr list \
+            --base feature \
+            --head "$BRANCH" \
+            --state open \
+            --json number \
+            --jq '.[0].number')
+
+          if [ -n "$EXISTING_PR" ]; then
+            echo "Pull Request #$EXISTING_PR já existe."
+          else
+            gh pr create \
+              --base feature \
+              --head "$BRANCH" \
+              --title "Merge $BRANCH para Feature" \
+              --body-file .github/pull_request_template.md
+          fi
