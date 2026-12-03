@@ -7,7 +7,7 @@ import { Note } from '../models/note.interface';
 @Service()
 export class NotesStateService {
   private readonly storage = inject(LOCAL_STORAGE);
-  private readonly _notes = signal<Array<Note>>(this.loadNotes());
+  private readonly _notes = signal<Note[]>(this.loadNotes());
 
   readonly notes = computed(() => this._notes());
   readonly totalNotes = computed(() => this._notes().length);
@@ -47,12 +47,12 @@ export class NotesStateService {
     this.updateState(remainingNotes);
   }
 
-  private updateState(notes: Array<Note>): void {
+  private updateState(notes: Note[]): void {
     this._notes.set(notes);
     this.persistNotes(notes);
   }
 
-  private loadNotes(): Array<Note> {
+  private loadNotes(): Note[] {
     if (!this.storage) {
       return INITIAL_NOTES;
     }
@@ -65,13 +65,13 @@ export class NotesStateService {
 
     try {
       const parsed: unknown = JSON.parse(raw);
-      return Array.isArray(parsed) ? (parsed as Array<Note>) : INITIAL_NOTES;
+      return Array.isArray(parsed) ? (parsed as Note[]) : INITIAL_NOTES;
     } catch {
       return INITIAL_NOTES;
     }
   }
 
-  private persistNotes(notes: Array<Note>): void {
+  private persistNotes(notes: Note[]): void {
     if (!this.storage) {
       return;
     }
